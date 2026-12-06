@@ -1,5 +1,9 @@
-<!-- ABOUTME: FoxLift's landing page: install, a real decompile session, the three commands and the measured figures. -->
-<!-- ABOUTME: The terminal output is verbatim from foxlift 0.9.4; every figure comes from the release's docs/STATUS.md. -->
+---
+// ABOUTME: Presents FoxLift's current release, installation instructions and CLI examples.
+// ABOUTME: Reports source recovery and VFP9 recompilation results from the project benchmarks.
+const version = "0.9.8";
+const releaseUrl = `https://github.com/foxlift/foxlift/releases/tag/v${version}`;
+---
 <!doctype html>
 <html lang="en">
   <head>
@@ -38,7 +42,7 @@
           <img src="/images/foxlift-mark.webp" width="28" height="28" alt="" fetchpriority="high" />
           <span>FoxLift</span>
         </a>
-        <a class="version" href="https://github.com/foxlift/foxlift/releases/tag/v0.9.6">v0.9.6</a>
+        <a class="version" href={releaseUrl} aria-label={`FoxLift ${version} release notes`}>v{version}</a>
         <div class="nav-links">
           <a href="https://github.com/foxlift/foxlift#readme">Docs</a>
           <a class="nav-optional" href="https://github.com/foxlift/foxlift/blob/main/CHANGELOG.md">Changelog</a>
@@ -64,6 +68,10 @@
             </div>
             <p class="install-alt">
               or <code>uv tool install foxlift</code> · <code>pip install foxlift</code> · Python 3.10+
+            </p>
+            <p class="hint">
+              <a href={releaseUrl}>FoxLift {version}</a> preserves mixed-encoding text in forms and classes
+              and recovers <code>RETURN TO</code> statements with a return value.
             </p>
           </div>
 
@@ -128,15 +136,15 @@ LNTOTAL = <span class="n">0</span>
 
       <section class="section" id="figures">
         <div class="shell">
-          <h2>Measured, not guessed.</h2>
+          <h2>Source recovery and recompilation.</h2>
           <dl class="figures">
-            <div><dt>103,363<small> / 103,363</small></dt><dd>sections lift across 19 public VFP repositories</dd></div>
-            <div><dt>5,476<small> / 5,476</small></dt><dd>compiled programs lift in the same repositories</dd></div>
-            <div><dt>29,595<small> / 29,597</small></dt><dd>form and class sections recompile on VFP9 to the original statement bytecode</dd></div>
-            <div><dt>13,976<small> / 13,978</small></dt><dd>sections lift on sealed repositories no rule was ever tuned on</dd></div>
+            <div><dt>103,363<small> / 103,363</small></dt><dd>nonempty sections decoded to source in the development set of 19 public repositories</dd></div>
+            <div><dt>13,976<small> / 13,978</small></dt><dd>sections decoded in the October 2026 test on repositories held out of development</dd></div>
+            <div><dt>443<small> / 477</small></dt><dd>whole programs recompiled to matching bytecode in the development set. 32 differed and 2 timed out.</dd></div>
+            <div><dt>29,596<small> / 29,597</small></dt><dd>form and class sections recompiled to matching statement bytecode in a separate collection</dd></div>
           </dl>
           <p class="hint">
-            Every figure is checked against a real Visual FoxPro 9 SP2 compiler. <a href="https://github.com/foxlift/foxlift/tree/main/demo">Reproduce the round trip yourself.</a>
+            Recompilation checks use Visual FoxPro 9 SP2. <a href="https://github.com/foxlift/foxlift/tree/main/demo">Reproduce the round trip yourself.</a>
           </p>
         </div>
       </section>
