@@ -1,7 +1,7 @@
 ---
 // ABOUTME: Presents FoxLift's current release, installation instructions and CLI examples.
 // ABOUTME: Reports source recovery and VFP9 recompilation results from the project benchmarks.
-const version = "0.9.16";
+const version = "1.0.0";
 const releaseUrl = `https://github.com/foxlift/foxlift/releases/tag/v${version}`;
 ---
 <!doctype html>
@@ -58,9 +58,9 @@ const releaseUrl = `https://github.com/foxlift/foxlift/releases/tag/v${version}`
             <p class="eyebrow">Open-source Visual FoxPro 9 decompiler</p>
             <h1>Get your FoxPro source back.</h1>
             <p class="lead">
-              FoxLift reads compiled <code>.exe</code>, <code>.app</code>, <code>.fxp</code>, <code>.scx</code> and <code>.vcx</code> files
-              and writes VFP source you can read, version and rebuild. It runs offline and never needs Visual
-              FoxPro installed.
+              FoxLift recovers source offline from Visual FoxPro programs, applications, forms, class libraries
+              and COM DLLs with an embedded application. You can read and edit the recovered source on any
+              supported platform and rebuild the project in Visual FoxPro 9.
             </p>
             <div class="install">
               <code><span class="prompt">$</span> pipx install foxlift</code>
@@ -70,8 +70,8 @@ const releaseUrl = `https://github.com/foxlift/foxlift/releases/tag/v${version}`
               or <code>uv tool install foxlift</code> · <code>pip install foxlift</code> · Python 3.10+
             </p>
             <p class="hint">
-              <a href={releaseUrl}>FoxLift {version}</a> recovers source from VFP COM DLLs and
-              preserves queries, forms and menus as project startup files.
+              <a href={releaseUrl}>FoxLift {version}</a> can generate a Visual FoxPro build script for your recovered project.
+              Compare the rebuilt application with the original using <code>foxlift verify</code>.
             </p>
           </div>
 
@@ -140,11 +140,11 @@ LNTOTAL = <span class="n">0</span>
           <dl class="figures">
             <div><dt>103,363<small> / 103,363</small></dt><dd>nonempty sections decoded to source in the development set of 19 public repositories</dd></div>
             <div><dt>13,976<small> / 13,978</small></dt><dd>sections decoded in the October 2026 test on repositories held out of development</dd></div>
-            <div><dt>443<small> / 477</small></dt><dd>whole programs recompiled to matching bytecode in the development set. 32 differed and 2 timed out.</dd></div>
-            <div><dt>29,596<small> / 29,597</small></dt><dd>form and class sections recompiled to matching statement bytecode in a separate collection</dd></div>
+            <div><dt>75<small> / 75</small></dt><dd>source-built applications recovered and rebuilt with the generated VFP9 script. All passed verification across 2,083 members.</dd></div>
+            <div><dt>28<small> / 29</small></dt><dd>native rebuilds matched in a separate application sample. One older application retained differences in its menu and three form records.</dd></div>
           </dl>
           <p class="hint">
-            Recompilation checks use Visual FoxPro 9 SP2. <a href="https://github.com/foxlift/foxlift/tree/main/demo">Reproduce the round trip yourself.</a>
+            Of 102 upstream projects tested, 74 built with their project settings. One more built after FoxLift regenerated the project from its declared sources. For 45 projects, the recovery test used a readable build compiled from source with project encryption turned off. Separate tests rebuilt a 64-member DOS sales application on code page 437 and three COM servers with byte-identical type libraries. <a href="https://github.com/foxlift/foxlift/tree/main/demo">Reproduce the round trip yourself.</a>
           </p>
         </div>
       </section>
