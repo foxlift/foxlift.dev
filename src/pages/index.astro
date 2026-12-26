@@ -1,7 +1,7 @@
 ---
 // ABOUTME: Presents FoxLift's current release, installation instructions and CLI examples.
 // ABOUTME: Reports source recovery and VFP9 recompilation results from the project benchmarks.
-const version = "1.1.1";
+const version = "1.1.2";
 const releaseUrl = `https://github.com/foxlift/foxlift/releases/tag/v${version}`;
 ---
 <!doctype html>
@@ -138,13 +138,13 @@ LNTOTAL = <span class="n">0</span>
         <div class="shell">
           <h2>Source recovery and recompilation.</h2>
           <dl class="figures">
-            <div><dt>405,769<small> / 405,769</small></dt><dd>readable, nonempty sections decoded to source by 1.1.1 in 523 public repositories used to improve it</dd></div>
+            <div><dt>405,769<small> / 405,769</small></dt><dd>readable, nonempty sections decoded to source by 1.1.2 in 523 public repositories used to improve it</dd></div>
             <div><dt>304,144<small> / 306,331</small></dt><dd>sections decoded in December 2026 on the first run over code FoxLift had not seen, before any fixes for it</dd></div>
             <div><dt>75<small> / 75</small></dt><dd>source-built applications recovered and rebuilt with the generated VFP9 script. All passed verification across 2,083 members.</dd></div>
             <div><dt>28<small> / 29</small></dt><dd>native rebuilds matched in a separate application sample. One older application retained differences in its menu and three form records.</dd></div>
           </dl>
           <p class="hint">
-            The two rebuild results were measured on 1.0.0. Of 102 upstream projects tested, 74 built with their project settings. One more built after FoxLift regenerated the project from its declared sources. For 45 projects, the recovery test used a readable build compiled from source with project encryption turned off. Separate tests rebuilt a 64-member DOS sales application on code page 437 and three COM servers with byte-identical type libraries. <a href="https://github.com/foxlift/foxlift/tree/main/demo">Reproduce the round trip yourself.</a>
+            The 75 source-built applications were measured on 1.0.0, and the sample of 29 was checked again on 1.1.2. Of 102 upstream projects tested, 74 built with their project settings. One more built after FoxLift regenerated the project from its declared sources. For 45 projects, the recovery test used a readable build compiled from source with project encryption turned off. Separate tests rebuilt a 64-member DOS sales application on code page 437 and three COM servers with byte-identical type libraries. <a href="https://github.com/foxlift/foxlift/tree/main/demo">Reproduce the round trip yourself.</a>
           </p>
         </div>
       </section>
