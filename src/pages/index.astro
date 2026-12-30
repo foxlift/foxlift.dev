@@ -1,5 +1,5 @@
 ---
-// ABOUTME: Presents FoxLift's current release, installation instructions and CLI examples.
+// ABOUTME: Presents FoxLift's supported formats, installation instructions and CLI examples.
 // ABOUTME: Reports source recovery and VFP9 recompilation results from the project benchmarks.
 const version = "1.1.2";
 const releaseUrl = `https://github.com/foxlift/foxlift/releases/tag/v${version}`;
@@ -12,20 +12,20 @@ const releaseUrl = `https://github.com/foxlift/foxlift/releases/tag/v${version}`
     <meta name="theme-color" content="#0d0f0f" />
     <meta
       name="description"
-      content="FoxLift is an open-source Visual FoxPro 9 decompiler that also reads FoxPro 2.x programs. Compiled .exe, .app, .fxp, .scx and .vcx files in, readable and rebuildable VFP source out."
+      content="Decompile Visual FoxPro 9 and FoxPro 2.x files offline. Recover source from .exe, .app, .fxp, .scx and .vcx files and rebuild projects in Visual FoxPro 9."
     />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FoxLift" />
     <meta property="og:title" content="FoxLift | Visual FoxPro 9 decompiler" />
-    <meta property="og:description" content="Compiled Visual FoxPro 9 in. Readable, rebuildable source out." />
+    <meta property="og:description" content="Recover editable source from Visual FoxPro 9 and FoxPro 2.x files offline with FoxLift." />
     <meta property="og:url" content="https://foxlift.dev/" />
     <meta property="og:image" content="https://foxlift.dev/images/foxlift-og.webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="FoxLift | Visual FoxPro 9 decompiler" />
-    <meta name="twitter:description" content="Compiled Visual FoxPro 9 in. Readable, rebuildable source out." />
+    <meta name="twitter:description" content="Recover editable source from Visual FoxPro 9 and FoxPro 2.x files offline with FoxLift." />
     <meta name="twitter:image" content="https://foxlift.dev/images/foxlift-og.webp" />
     <link rel="canonical" href="https://foxlift.dev/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -55,12 +55,11 @@ const releaseUrl = `https://github.com/foxlift/foxlift/releases/tag/v${version}`
       <section class="hero">
         <div class="shell hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">Open-source Visual FoxPro 9 decompiler</p>
             <h1>Get your FoxPro source back.</h1>
             <p class="lead">
-              FoxLift recovers source offline from Visual FoxPro programs, applications, forms, class libraries
-              and COM DLLs with an embedded application. You can read and edit the recovered source on any
-              supported platform and rebuild the project in Visual FoxPro 9. It also reads compiled FoxPro 2.x programs.
+              FoxLift is an open-source Visual FoxPro 9 decompiler. Recover editable source from compiled
+              programs, forms, class libraries, menus and reports. Recovery runs offline. You only need
+              Visual FoxPro 9 to rebuild the application.
             </p>
             <div class="install">
               <code><span class="prompt">$</span> pipx install foxlift</code>
@@ -70,8 +69,7 @@ const releaseUrl = `https://github.com/foxlift/foxlift/releases/tag/v${version}`
               or <code>uv tool install foxlift</code> · <code>pip install foxlift</code> · Python 3.10+
             </p>
             <p class="hint">
-              <a href={releaseUrl}>FoxLift {version}</a> can generate a Visual FoxPro build script for your recovered project.
-              Compare the rebuilt application with the original using <code>foxlift verify</code>.
+              FoxLift also converts FoxPro 2.x programs, screens, menus, queries and applications to Visual FoxPro 9 source.
             </p>
           </div>
 
@@ -99,68 +97,81 @@ LNTOTAL = <span class="n">0</span>
     <span class="k">WAIT WINDOW</span> <span class="s">"Order not found"</span> <span class="k">NOWAIT</span>
 <span class="k">ENDIF</span>
 <span class="k">RETURN</span> LNTOTAL</code></pre>
-            <figcaption>Recompiled on VFP9, this source gives back the original bytecode and symbol table.</figcaption>
+            <figcaption>Open source.prg to edit the recovered program.</figcaption>
           </figure>
-        </div>
-      </section>
-
-      <section class="section" id="usage">
-        <div class="shell">
-          <h2>Three commands.</h2>
-          <div class="commands">
-            <article>
-              <h3>inspect</h3>
-              <p>See what a binary holds — format, modules, statements, symbols — without writing anything.</p>
-              <pre><code>foxlift inspect app.exe</code></pre>
-            </article>
-            <article>
-              <h3>decompile</h3>
-              <p>Lift every module to source: one directory per module with <code>source.prg</code>, <code>symbols.txt</code> and per-section verdicts in <code>meta.json</code>.</p>
-              <pre><code>foxlift decompile app.exe -o recovered/</code></pre>
-            </article>
-            <article>
-              <h3>extract</h3>
-              <p>Unpack an <code>.exe</code> or <code>.app</code> into a project tree named from its own directory: <code>.prg</code> and <code>.mpr</code> source, forms and classes with their methods restored, tables and resources byte-for-byte.</p>
-              <pre><code>foxlift extract app.exe -o project/</code></pre>
-            </article>
-          </div>
-
-          <dl class="exit-codes">
-            <div><dt>0</dt><dd>verified — every section lifted</dd></div>
-            <div><dt>2</dt><dd>partial — output written, each miss marked in place with its reason</dd></div>
-            <div><dt>1</dt><dd>refused — encrypted, damaged or not a FoxPro file</dd></div>
-          </dl>
-          <p class="hint">Add <code>--json</code> to any command for machine-readable output.</p>
         </div>
       </section>
 
       <section class="section" id="figures">
         <div class="shell">
-          <h2>Source recovery and recompilation.</h2>
+          <h2>Recovery results.</h2>
           <dl class="figures">
-            <div><dt>405,769<small> / 405,769</small></dt><dd>readable, nonempty sections decoded to source by 1.1.2 in 523 public repositories used to improve it</dd></div>
-            <div><dt>304,144<small> / 306,331</small></dt><dd>sections decoded in December 2026 on the first run over code FoxLift had not seen, before any fixes for it</dd></div>
-            <div><dt>75<small> / 75</small></dt><dd>source-built applications recovered and rebuilt with the generated VFP9 script. All passed verification across 2,083 members.</dd></div>
-            <div><dt>28<small> / 29</small></dt><dd>native rebuilds matched in a separate application sample. One older application retained differences in its menu and three form records.</dd></div>
+            <div>
+              <dt>405,769<small> of 405,769</small></dt>
+              <dd>readable, nonempty code sections recovered as source from 523 public repositories used to develop FoxLift.</dd>
+            </div>
+            <div>
+              <dt>28<small> of 29</small></dt>
+              <dd>applications passed <code>foxlift verify</code> after a Visual FoxPro 9 rebuild. One differed from the original in a menu and three form records.</dd>
+            </div>
           </dl>
-          <p class="hint">
-            The 75 source-built applications were measured on 1.0.0, and the sample of 29 was checked again on 1.1.2. Of 102 upstream projects tested, 74 built with their project settings. One more built after FoxLift regenerated the project from its declared sources. For 45 projects, the recovery test used a readable build compiled from source with project encryption turned off. Separate tests rebuilt a 64-member DOS sales application on code page 437 and three COM servers with byte-identical type libraries. <a href="https://github.com/foxlift/foxlift/tree/main/demo">Reproduce the round trip yourself.</a>
-          </p>
+          <p class="hint"><a href="https://github.com/foxlift/foxlift/tree/main/demo">Recompile and compare a sample program</a></p>
+        </div>
+      </section>
+
+      <section class="section" id="usage">
+        <div class="shell">
+          <h2>Recover and rebuild a project.</h2>
+          <div class="commands">
+            <article>
+              <h3>inspect</h3>
+              <p>List the files in an application and find its startup program without extracting anything.</p>
+              <pre><code>foxlift inspect app.exe</code></pre>
+            </article>
+            <article>
+              <h3>decompile</h3>
+              <p>Recover each module’s source in <code>source.prg</code>. Check <code>meta.json</code> for any sections FoxLift couldn’t decode.</p>
+              <pre><code>foxlift decompile app.exe -o recovered/</code></pre>
+            </article>
+            <article>
+              <h3>extract</h3>
+              <p>Unpack an <code>.exe</code>, <code>.app</code> or COM DLL with an embedded application. FoxLift restores form and class methods and copies data tables and resources byte for byte.</p>
+              <pre><code>foxlift extract app.exe -o src/</code></pre>
+            </article>
+            <article>
+              <h3>assemble</h3>
+              <p>Generate a project and build script. Use the startup file reported by <code>extract</code> in place of <code>main.prg</code>. Run <code>DO build.prg</code> in Visual FoxPro 9.</p>
+              <pre><code>foxlift assemble src -o src/rebuilt.pjx <span>--startup main.prg</span> <span>--build-script build.prg</span></code></pre>
+            </article>
+            <article>
+              <h3>verify</h3>
+              <p>Compare the rebuilt application’s startup program, compiled code, forms, reports and resources with the original. Test runtime behavior separately.</p>
+              <pre><code>foxlift verify app.exe src/rebuilt.app</code></pre>
+            </article>
+          </div>
+
+          <h3 class="exit-heading">Decompile exit codes</h3>
+          <dl class="exit-codes">
+            <div><dt>0</dt><dd>FoxLift decoded every section.</dd></div>
+            <div><dt>2</dt><dd>Recovery is incomplete. Check the reported reasons.</dd></div>
+            <div><dt>1</dt><dd>FoxLift could not read the input.</dd></div>
+          </dl>
+          <p class="hint">Add <code>--json</code> to any command for machine-readable output.</p>
         </div>
       </section>
 
       <section class="section" id="limits">
         <div class="shell limits">
-          <h2>What can't come back.</h2>
-          <p>Compilation throws some things away. FoxLift proves each loss on a real VFP9 instead of inventing a replacement.</p>
+          <h2>Recovery limits.</h2>
           <ul>
             <li><strong>Comments</strong> are never compiled.</li>
             <li><strong>Identifier case</strong> is not kept in the symbol table.</li>
             <li><strong>DECLARE parameter names</strong> are discarded.</li>
-            <li><strong>Menu numbers from before VFP 9</strong> can be ambiguous. A system menu name may then come back as its neighbour.</li>
-            <li><strong>WAIT WINDOW clause order</strong> is canonicalised by the compiler.</li>
+            <li><strong>System menu names</strong> can be ambiguous in programs compiled before Visual FoxPro 9.</li>
+            <li><strong>WAIT WINDOW clauses</strong> can appear in a different order.</li>
+            <li><strong>Encrypted files</strong> are detected but cannot be decompiled.</li>
           </ul>
-          <p class="hint">FoxLift identifies encrypted files and does not decrypt them. Only decompile software you own or are authorized to inspect.</p>
+          <p class="hint">Only decompile software you own or are authorized to inspect.</p>
         </div>
       </section>
     </main>

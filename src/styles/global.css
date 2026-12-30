@@ -23,7 +23,7 @@
   --surface-raised: #1a1e1c;
   --text: #eef0ec;
   --muted: #a0a6a1;
-  --quiet: #737a75;
+  --quiet: #7d8580;
   --line: rgba(238, 240, 236, 0.1);
   --line-strong: rgba(238, 240, 236, 0.2);
   --accent: #e85831;
@@ -50,7 +50,7 @@
     --surface-raised: #ffffff;
     --text: #141716;
     --muted: #525955;
-    --quiet: #737a75;
+    --quiet: #666d68;
     --line: rgba(20, 23, 22, 0.11);
     --line-strong: rgba(20, 23, 22, 0.22);
     --accent: #d84a24;
@@ -245,7 +245,6 @@ pre {
 }
 
 .hero h1 {
-  margin-top: 1.1rem;
   font-size: clamp(2.6rem, 5vw, 4rem);
   letter-spacing: -0.045em;
 }
@@ -339,11 +338,8 @@ pre {
 .terminal pre {
   margin: 0;
   padding: 1.1rem 1.25rem 1.25rem;
-  overflow-x: auto;
   font-size: 0.8rem;
   line-height: 1.65;
-  scrollbar-color: #353a37 transparent;
-  scrollbar-width: thin;
 }
 
 .terminal .prompt,
@@ -390,12 +386,8 @@ pre {
 
 .hint {
   margin-top: 1.25rem;
-  color: var(--quiet);
-  font-size: 0.875rem;
-}
-
-.hint a {
   color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .commands {
@@ -427,14 +419,30 @@ pre {
   font-size: 0.95rem;
 }
 
+.terminal pre,
+.commands pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .commands pre {
   margin: 0;
   padding: 0.7rem 0.9rem;
-  overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 0.5rem;
   background: var(--bg);
   font-size: 0.8rem;
+}
+
+.commands pre span,
+.section p code,
+.figures code {
+  white-space: nowrap;
+}
+
+.exit-heading {
+  margin-top: 2rem;
+  font-size: 1rem;
 }
 
 .exit-codes {
@@ -481,7 +489,7 @@ pre {
 
 .figures {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--line);
   border-radius: 0.8rem;
 }
@@ -503,20 +511,14 @@ pre {
 }
 
 .figures small {
-  color: var(--quiet);
-  font-size: 0.55em;
+  color: var(--muted);
+  font-size: 0.7em;
   font-weight: 500;
   letter-spacing: -0.01em;
 }
 
 .figures dd {
   margin-top: 0.6rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.limits > p:not(.hint) {
-  max-width: 40rem;
   color: var(--muted);
 }
 
@@ -637,18 +639,6 @@ pre {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
   }
-
-  .figures {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .figures div:nth-child(3) {
-    border-left: 0;
-  }
-
-  .figures div:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
 }
 
 @media (max-width: 640px) {
@@ -674,6 +664,10 @@ pre {
   .figures div + div {
     border-top: 1px solid var(--line);
     border-left: 0;
+  }
+
+  .install {
+    gap: 0.25rem;
   }
 
   .install code {
